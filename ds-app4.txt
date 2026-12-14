@@ -1,0 +1,16 @@
+﻿
+FullName                   MB
+--------                   --
+UniKey.exe               0.72
+Zalo.exe               147.31
+unikey/                     0
+unikey/UniKeyNT.exe      2.03
+7z2601-x64.msi           1.91
+Codec.exe               48.31
+Chrome.exe             120.41
+DesktopEditors_x64.msi 587.11
+EditorV11.x64.msi      376.07
+Fontfull.msi             4.32
+UltraViewer.exe          3.16
+
+

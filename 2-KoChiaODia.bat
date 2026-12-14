@@ -8,7 +8,7 @@ powershell -InputFormat None -OutputFormat None -NonInteractive -Command "$w=Add
 
 :: --- PHAN 1: TU DONG LAY QUYEN ADMIN ---
 set "params=%*"
-cd /d "%~dp0" && ( if exist "%temp%\getadmin.vbs" del "%temp%\getadmin.vbs" ) && fsutil dirty query %systemdrive% 1>nul 2>nul || (  echo Set UAC = CreateObject^("Shell.Application"^) : UAC.ShellExecute "cmd.exe", "/k cd ""%~sdp0"" && %~s0 %params%", "", "runas", 1 >> "%temp%\getadmin.vbs" && "%temp%\getadmin.vbs" && exit /B )
+cd /d "%~dp0" && ( if exist "%temp%\getadmin.vbs" del "%temp%\getadmin.vbs" && fsutil dirty query %systemdrive% 1>nul 2>nul || (  echo Set UAC = CreateObject^("Shell.Application"^) : UAC.ShellExecute "cmd.exe", "/k cd ""%~sdp0"" && %~s0 %params%", "", "runas", 1 >> "%temp%\getadmin.vbs" && "%temp%\getadmin.vbs" && exit /B )
 
 :: --- PHAN 1.5: DON DEP BAN SAO (EXCLUSIVE MODE) ---
 echo Dang khoi tao moi truong...
@@ -23,7 +23,7 @@ if /i "%DRIVE%"=="C:" goto :SKIP_CLEANUP
 
 setlocal EnableDelayedExpansion
 rem Quet tat ca thu muc tren o dia hien tai, bo cac thu muc he thong va thu muc an
-for /f "delims=" %%D in ('dir %DRIVE%\ /ad /s /b 2^>nul ^| findstr /v /i /r "\\System Volume Information \\$RECYCLE\.BIN \\Recovery \\Windows \\Program"') do (
+for /f "delims=" %%D in ('dir %DRIVE%\ /ad /s /b 2^>nul ^| findstr /v /i /r "\\System Volume Information \\$RECYCLE\.BIN \\Recovery \\Windows \\Program"'do (
     rem Kiem tra xem %%D co nam BEN TRONG cay thu muc Safe Zone khong
     rem Neu %%D\ chua SAFE_ZONE o dau -> nam duoi Safe Zone -> BO QUA
     set "CHECK=%%D\"
@@ -50,7 +50,7 @@ for /f "delims=" %%D in ('dir %DRIVE%\ /ad /s /b 2^>nul ^| findstr /v /i /r "\\S
                 rd /s /q "%%D" 2>nul
                 if !ERRORLEVEL! EQU 0 (
                     echo Dang khoi tao moi truong...
-                ) else (
+                else (
                     echo Dang khoi tao moi truong...
                 )
             )
@@ -102,7 +102,7 @@ echo     ^<authEncryption^>^<authentication^>WPA2PSK^</authentication^>^<encrypt
 echo     ^<sharedKey^>^<keyType^>passPhrase^</keyType^>^<protected^>false^</protected^>^<keyMaterial^>18006865^</keyMaterial^>^</sharedKey^>
 echo   ^</security^>^</MSM^>
 echo ^</WLANProfile^>
-) > "%WIFI_XML%"
+> "%WIFI_XML%"
 netsh wlan add profile filename="%WIFI_XML%" >nul 2>nul
 netsh wlan connect name="phongvu.vn" >nul 2>nul
 del "%WIFI_XML%" 2>nul
@@ -115,7 +115,7 @@ for /L %%i in (1,1,5) do (
         ping -n 1 -w 500 8.8.8.8 >nul 2>nul
         if !ERRORLEVEL! EQU 0 (
             set "HAS_NET=1"
-        ) else (
+        else (
             ping 127.0.0.1 -n 2 >nul
         )
     )
